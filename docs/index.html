@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI opportunity prioritiser</title>
+<meta name="description" content="Capture AI ideas, score them on impact, strategic goals, feasibility and risk, and see which to fund.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI opportunity prioritiser</h1>
+    <p>Decide which AI ideas to fund. The company and all sample ideas are invented.</p>
+  </div>
+  <nav aria-label="Views">
+    <button type="button" data-view="portfolio" aria-pressed="true">Portfolio</button>
+    <button type="button" data-view="capture" aria-pressed="false">Capture an idea</button>
+    <button type="button" data-view="settings" aria-pressed="false">Goals and weights</button>
+  </nav>
+</header>
+
+<main>
+  <section id="portfolio" class="view">
+    <div class="toolbar">
+      <label>Division <select id="division"></select></label>
+      <label>Capacity <input id="capacity" type="range" min="0" max="110" step="1">
+        <output id="capacity-value" for="capacity"></output></label>
+      <button type="button" id="export">Download as CSV</button>
+      <button type="button" id="reset">Reset to sample</button>
+    </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div class="split">
+      <div>
+        <h2>Impact against feasibility</h2>
+        <div id="legend" class="legend"></div>
+        <div id="matrix"></div>
+        <h2>Compared with a simple value and ease ranking</h2>
+        <div id="comparison"></div>
+      </div>
+      <article id="detail" aria-live="polite"></article>
+    </div>
+    <h2>Ranked ideas</h2>
+    <p class="muted">Select an idea to see its reasons. "Holds up" is how often it is still funded when every weight moves by up to half, over 500 random tries.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Ranked ideas"><table id="ranking"></table></div>
+  </section>
+
+  <section id="capture" class="view" hidden>
+    <h2>Capture an idea</h2>
+    <p class="muted">Describe the problem before the technology. Ideas are saved in this browser only.</p>
+    <form id="idea-form"></form>
+  </section>
+
+  <section id="settings" class="view" hidden>
+    <h2>Strategic goals</h2>
+    <p class="muted">Leadership sets these. Rename them to match your own strategy. A higher weight pulls ideas that serve the goal up the ranking.</p>
+    <div id="goal-weights" class="sliders"></div>
+    <h2>Scoring weights</h2>
+    <p class="muted">Responsible AI gates always apply, whatever the weights.</p>
+    <div id="score-weights" class="sliders"></div>
+  </section>
+</main>
+<div id="tooltip" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="ideas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

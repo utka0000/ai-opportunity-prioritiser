@@ -1,0 +1,13 @@
+{
+  "name": "ai-opportunity-prioritiser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capture AI ideas, score them on impact, strategic goals, feasibility and risk, and decide which to fund",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
